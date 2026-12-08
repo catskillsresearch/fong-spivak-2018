@@ -1,0 +1,31 @@
+name = "FongSpivak2018"
+version = "0.1.0"
+keywords = ["category-theory", "lean4"]
+defaultTargets = ["FongSpivak2018"]
+
+# Public declarations in these modules mention definitions imported from mathlib.
+moreLeanArgs = [
+  "-Dbackward.privateInPublic=true",
+  "-Dbackward.privateInPublic.warn=false",
+]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = true
+# Style noise (unused args / haveI / simpa); keep real failures and deprecations visible.
+linter.unusedVariables = false
+linter.unusedSimpArgs = false
+linter.unnecessarySimpa = false
+linter.unusedSectionVars = false
+linter.defProp = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc2"
+
+[[lean_lib]]
+name = "FongSpivak2018"
+# Root file plus every submodule, so `lake build` builds chapter files
+# even while those files are still empty.
+globs = ["FongSpivak2018.+"]
