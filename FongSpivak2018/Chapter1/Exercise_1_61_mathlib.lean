@@ -32,7 +32,8 @@ abbrev upset (P : Type*) [LE P] := (UpperSet P)ᵒᵈ
 
 /-- Sanity check: `≤` in `upset P` is indeed subset inclusion `⊆`. -/
 theorem upset.le_iff_subset {U V : upset P} :
-    U ≤ V ↔ (OrderDual.ofDual U : Set P) ⊆ (OrderDual.ofDual V : Set P) :=
+    U ≤ V ↔ ((OrderDual.ofDual U : UpperSet P) : Set P) ⊆
+      ((OrderDual.ofDual V : UpperSet P) : Set P) :=
   UpperSet.coe_subset_coe.symm
 
 /-- Part 1: `↑p` is an upper set for any `p ∈ P`.
@@ -54,7 +55,8 @@ theorem le_iff_upclose_subset (p p' : P) :
 
 /-- Part 3 (stated inside `upset P`): `p ≤ p'` iff `upcloseHom p' ≤ upcloseHom p`. -/
 theorem le_iff_upcloseHom_le (p p' : P) :
-    p ≤ p' ↔ upcloseHom (OrderDual.toDual p') ≤ upcloseHom (OrderDual.toDual p) :=
-  Set.Ici_subset_Ici.symm.trans UpperSet.coe_subset_coe
+    p ≤ p' ↔ upcloseHom (OrderDual.toDual p') ≤ upcloseHom (OrderDual.toDual p) := by
+  rw [upset.le_iff_subset]
+  exact Set.Ici_subset_Ici.symm
 
 end Exercise
